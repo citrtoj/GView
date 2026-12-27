@@ -1,5 +1,6 @@
 #include "PCAP.hpp"
 #include "PayloadParsers/HttpParser.hpp"
+#include "PayloadParsers/POP3Parser.hpp"
 #include <array>
 #include <cassert>
 
@@ -139,7 +140,8 @@ GVIEW_PLUGIN_ENTRY_POINTS
     {
         auto pcap = win->GetObject()->GetContentType<PCAP::PCAPFile>();
         pcap->InitStreamManager(win);
-        pcap->RegisterPayloadParser(std::make_unique<PCAP::HTTP::HTTPParser>());
+        //         // pcap->RegisterPayloadParser(std::make_unique<PCAP::HTTP::HTTPParser>());
+        pcap->RegisterPayloadParser(std::make_unique<PCAP::POP3::POP3Parser>());
         pcap->Update();
 
         // everything disclosed here is part of Init_T(x), the initial extraction the core opened for the window's subject
