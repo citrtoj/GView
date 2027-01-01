@@ -334,7 +334,7 @@ PayloadDataParserInterface* SMTP::SmtpParser::ParsePayload(const PayloadInformat
                     protocolVariant = helo ? SmtpVariant::SMTP : SmtpVariant::ESMTP;
                     heloCommandFlag = true;
                 } else if (dataSectionState == DataSectionState::InDataSection) {
-                    layerName.append("[DATA fragment]");
+                    layerName.append("[DATA fragment].txt");
 
                     packetViewLayer.payload.location = packet.payload.location;
                     packetViewLayer.payload.size     = packet.payload.size;
@@ -498,7 +498,7 @@ PayloadDataParserInterface* SMTP::SmtpParser::ParsePayload(const PayloadInformat
             }
         }
 
-        contentViewLayer.name             = StringToBoxedBytes("[Contents]");
+        contentViewLayer.name             = StringToBoxedBytes("[Contents].eml");
         contentViewLayer.payload.location = email.contentLocation;
         contentViewLayer.payload.size     = (uint32) email.contentSize;
         contentViewLayers.emplace_back(std::move(contentViewLayer));
