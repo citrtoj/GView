@@ -211,7 +211,15 @@ bool PCAPFile::OpenStreamPayload(uint32 streamId, uint32 layerIndex)
     auto parent = AppCUI::Application::GetCurrentWindow();
     LocalString<128> creation_method;
     creation_method.SetFormat("Stream %u, layer %u", streamId, layerIndex);
-    GView::App::OpenBuffer(buffer, extractionName, extractionName, GView::App::OpenMethod::BestMatch, "", parent, creation_method.GetText());
+    const bool isEml = extractionName.ends_with(".eml");
+    GView::App::OpenBuffer(
+          buffer,
+          extractionName,
+          extractionName,
+          isEml ? GView::App::OpenMethod::ForceType : GView::App::OpenMethod::BestMatch,
+          isEml ? "eml" : "",
+          parent,
+          creation_method.GetText());
     return true;
 }
 
